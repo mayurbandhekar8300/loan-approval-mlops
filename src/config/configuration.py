@@ -1,6 +1,9 @@
 import os
 
-from src.entity.config_entity import DataIngestionConfig
+from src.entity.config_entity import (
+    DataIngestionConfig,
+    DataValidationConfig
+)
 
 
 class ConfigurationManager:
@@ -13,6 +16,16 @@ class ConfigurationManager:
             train_data_path="artifacts/train.csv",
             test_data_path="artifacts/test.csv",
             raw_data_path="data/raw/train.csv",
+        )
+
+        return config
+
+    def get_data_validation_config(self) -> DataValidationConfig:
+
+        config = DataValidationConfig(
+            train_data_path="artifacts/train.csv",
+            test_data_path="artifacts/test.csv",
+            validation_status_file="artifacts/status.txt"
         )
 
         return config
