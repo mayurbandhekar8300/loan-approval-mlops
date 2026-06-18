@@ -35,6 +35,6 @@ class ConfigurationManager:
 
         return DataTransformationConfig(
             preprocessor_obj_file_path="artifacts/preprocessor.pkl",
-            transformed_train_file_path="artifacts/train.npy",
-            transformed_test_file_path="artifacts/test.npy"
+            # transformed_train_file_path="artifacts/train.npy",
+            # transformed_test_file_path="artifacts/test.npy"
         )

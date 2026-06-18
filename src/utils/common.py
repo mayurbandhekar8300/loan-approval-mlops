@@ -3,10 +3,9 @@ import pickle
 import sys
 
 from src.exception import CustomException
-import numpy as np
-
 
 def save_object(file_path, obj):
+
     try:
         dir_path = os.path.dirname(file_path)
 
@@ -17,7 +16,3 @@ def save_object(file_path, obj):
 
     except Exception as e:
         raise CustomException(e, sys)
-
-def save_numpy_array(file_path, array):
-    os.makedirs(os.path.dirname(file_path), exist_ok=True)
-    np.save(file_path, array)    

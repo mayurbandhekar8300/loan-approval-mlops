@@ -15,7 +15,6 @@ train_path, test_path = data_ingestion.initiate_data_ingestion()
 print(train_path)
 print(test_path)
 
-
 # Data Validation
 data_validation_config = config.get_data_validation_config()
 
@@ -25,10 +24,18 @@ status = data_validation.validate_all_columns()
 
 print("Validation Status :", status)
 
+# Data Transformation
 transformation_config = config.get_data_transformation_config()
 
 data_transformation = DataTransformation(transformation_config)
 
-preprocessor = data_transformation.get_data_transformer_object()
+train_arr, test_arr, preprocessor_path = (
+    data_transformation.initiate_data_transformation(
+        train_path,
+        test_path
+    )
+)
 
-print(preprocessor)
+print("Train Shape :", train_arr.shape)
+print("Test Shape :", test_arr.shape)
+print("Preprocessor :", preprocessor_path)
