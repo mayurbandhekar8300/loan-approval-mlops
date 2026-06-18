@@ -2,7 +2,8 @@ import os
 
 from src.entity.config_entity import (
     DataIngestionConfig,
-    DataValidationConfig
+    DataValidationConfig,
+    DataTransformationConfig
 )
 
 
@@ -29,3 +30,11 @@ class ConfigurationManager:
         )
 
         return config
+    
+    def get_data_transformation_config(self):
+
+        return DataTransformationConfig(
+            preprocessor_obj_file_path="artifacts/preprocessor.pkl",
+            transformed_train_file_path="artifacts/train.npy",
+            transformed_test_file_path="artifacts/test.npy"
+        )

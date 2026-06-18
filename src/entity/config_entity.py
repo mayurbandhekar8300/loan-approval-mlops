@@ -12,3 +12,9 @@ class DataValidationConfig:
     train_data_path: str
     test_data_path: str
     validation_status_file: str
+    
+@dataclass
+class DataTransformationConfig:
+    preprocessor_obj_file_path: str
+    transformed_train_file_path: str
+    transformed_test_file_path: str  
