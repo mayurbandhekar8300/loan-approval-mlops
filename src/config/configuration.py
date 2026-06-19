@@ -3,7 +3,8 @@ import os
 from src.entity.config_entity import (
     DataIngestionConfig,
     DataValidationConfig,
-    DataTransformationConfig
+    DataTransformationConfig,
+    ModelTrainerConfig
 )
 
 
@@ -38,3 +39,9 @@ class ConfigurationManager:
             # transformed_train_file_path="artifacts/train.npy",
             # transformed_test_file_path="artifacts/test.npy"
         )
+        
+    def get_model_trainer_config(self):
+
+        return ModelTrainerConfig(
+            trained_model_file_path="artifacts/model.pkl"
+        )    

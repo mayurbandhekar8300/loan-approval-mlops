@@ -2,6 +2,7 @@ from src.config.configuration import ConfigurationManager
 from src.components.data_ingestion import DataIngestion
 from src.components.data_validation import DataValidation
 from src.components.data_transformation import DataTransformation
+from src.components.model_trainer import ModelTrainer
 
 config = ConfigurationManager()
 
@@ -39,3 +40,14 @@ train_arr, test_arr, preprocessor_path = (
 print("Train Shape :", train_arr.shape)
 print("Test Shape :", test_arr.shape)
 print("Preprocessor :", preprocessor_path)
+
+model_trainer_config = config.get_model_trainer_config()
+
+model_trainer = ModelTrainer(model_trainer_config)
+
+report = model_trainer.initiate_model_trainer(
+    train_arr,
+    test_arr
+)
+
+print(report)

@@ -18,3 +18,7 @@ class DataTransformationConfig:
     preprocessor_obj_file_path: str
     # transformed_train_file_path: str
     # transformed_test_file_path: str  
+
+@dataclass
+class ModelTrainerConfig:
+    trained_model_file_path: str    
